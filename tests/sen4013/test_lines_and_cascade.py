@@ -129,7 +129,11 @@ def test_ca_cancelling_the_order_cancels_all_open_lines(two_line_order):
 # ---------------------------------------------------------- CO: consistency
 
 
-@pytest.mark.xfail(strict=True, reason="INC-02: order pipeline ignores line statuses")
+@pytest.mark.xfail(
+    strict=True,
+    raises=AssertionError,
+    reason="INC-02: order pipeline ignores line statuses",
+)
 def test_co_order_cannot_be_shipped_when_all_lines_are_cancelled(two_line_order):
     """Our expectation: an order whose items are all cancelled must not be
     shipped. Oscar's order pipeline does not look at the lines at all."""
@@ -145,7 +149,11 @@ def test_co_order_cannot_be_shipped_when_all_lines_are_cancelled(two_line_order)
     )
 
 
-@pytest.mark.xfail(strict=True, reason="INC-03: line pipeline ignores the order status")
+@pytest.mark.xfail(
+    strict=True,
+    raises=AssertionError,
+    reason="INC-03: line pipeline ignores the order status",
+)
 def test_co_line_cannot_be_ahead_of_its_order(order):
     """Our expectation: an item cannot be shipped while the order is still
     pending. Oscar's line pipeline does not look at the order at all."""
